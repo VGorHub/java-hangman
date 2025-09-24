@@ -55,15 +55,10 @@ public class Application implements Runnable {
         // ... logic
         if (IS_TESTING_MODE.test(config.words())) {
             LOGGER.atInfo().log("Non-interactive testing mode enabled");
-            // Используй вызов движка игры вместо хардкода тестовых данных
-            var word = config.words()[0];
-            var userInput = config.words()[1];
-            var result = TEST_CASES_DUMMY.getOrDefault(word, UNKNOWN_TEST_WORD).stream()
-                .filter(entry -> entry.getKey().test(userInput))
-                .findAny()
-                .map(Map.Entry::getValue)
-                .map(Supplier::get)
-                .orElse("Unknown answer");
+            GameEngine engine = new GameEngine();
+            String word = config.words()[0];
+            String userInput = config.words()[1];
+            String result = WordProcessor.compareWords(word,userInput);
             System.out.println(result);
         } else {
             LOGGER.atInfo().log("Interactive mode enabled");
