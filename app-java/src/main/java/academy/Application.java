@@ -6,17 +6,13 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.util.Map;
 import java.util.function.Predicate;
-import java.util.function.Supplier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
-import static academy.AcceptanceTestExample.TEST_CASES_DUMMY;
-import static academy.AcceptanceTestExample.UNKNOWN_TEST_WORD;
 import static java.util.Objects.nonNull;
 
 @Command(name = "Application Example", version = "Example 1.0", mixinStandardHelpOptions = true)
@@ -55,13 +51,16 @@ public class Application implements Runnable {
         // ... logic
         if (IS_TESTING_MODE.test(config.words())) {
             LOGGER.atInfo().log("Non-interactive testing mode enabled");
-            GameEngine engine = new GameEngine();
-            String word = config.words()[0];
-            String userInput = config.words()[1];
-            String result = WordProcessor.compareWords(word,userInput);
-            System.out.println(result);
+            GameMode mode = new NotInteractiveMode(config.words()[0], config.words()[1]);
+            mode.run();
         } else {
             LOGGER.atInfo().log("Interactive mode enabled");
+            GameDifficulty difficulty = GameDifficulty.NORMAL;
+            GameCategory category = GameCategory.GENERAL;
+
+            GameEngine engine = new InteractiveGameEngine("secret", difficulty, category, 0);
+            GameMode mode = new InteractiveMode(engine);
+            mode.run();
         }
     }
 
