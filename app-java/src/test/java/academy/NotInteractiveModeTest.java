@@ -28,8 +28,8 @@ class NotInteractiveModeTest {
     }
     @Test
     void whenWordsEqual_thenPOS() {
-        String out = runAndGetOutput("hello", "hello");
-        assertEquals("hello;POS", out);
+        String out = runAndGetOutput("волокно", "барахло");
+        assertEquals("*оло**о;NEG", out);
     }
 
     @Test

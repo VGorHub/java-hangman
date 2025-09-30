@@ -16,14 +16,15 @@ public class NotInteractiveMode implements GameMode {
     }
 
     private String compareWords(String word, String userInput){
-        if (word.equals(userInput)){
+        if (word.equals(userInput)) {
             return word + ";POS";
         }
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < word.length();i++){
+        String in = userInput.toLowerCase();
+        StringBuilder sb = new StringBuilder(word.length());
+        for (int i = 0; i < word.length(); i++) {
             char w = word.charAt(i);
-            char a =  i < userInput.length() ? userInput.charAt(i) : '*';
-            sb.append(w == a ? a : '*');
+            char lower = Character.toLowerCase(w);
+            sb.append(in.indexOf(lower) >= 0 ? w : '*');
         }
         return sb + ";NEG";
     }
