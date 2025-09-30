@@ -1,9 +1,11 @@
-package academy;
+package academy.engine;
 
+import academy.models.GameCategory;
+import academy.models.GameDifficulty;
 import java.util.HashSet;
 import java.util.Set;
 
-public class InteractiveGameEngine implements GameEngine{
+public class InteractiveGameEngine implements GameEngine {
     private final String secret;
     private final GameDifficulty difficulty;
     private final GameCategory category;

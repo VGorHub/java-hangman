@@ -1,4 +1,4 @@
-package academy;
+package academy.models;
 
 public enum GameCategory {
     GENERAL,

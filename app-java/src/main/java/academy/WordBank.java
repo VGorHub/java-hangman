@@ -1,5 +1,8 @@
 package academy;
 
+import academy.app.Application;
+import academy.models.GameCategory;
+import academy.models.GameDifficulty;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.List;

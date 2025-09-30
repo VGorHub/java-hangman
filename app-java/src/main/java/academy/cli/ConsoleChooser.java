@@ -1,4 +1,4 @@
-package academy;
+package academy.cli;
 
 import java.util.Random;
 import java.util.Scanner;

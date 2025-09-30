@@ -1,6 +1,6 @@
-package academy;
+package academy.mode;
 
-public class NotInteractiveMode implements GameMode{
+public class NotInteractiveMode implements GameMode {
     private final String word;
     private final String userInput;
 

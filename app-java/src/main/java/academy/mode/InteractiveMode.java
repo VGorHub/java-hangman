@@ -1,8 +1,11 @@
-package academy;
+package academy.mode;
+
+import academy.engine.GameEngine;
+import academy.cli.HangmanAscii;
 
 import java.util.Scanner;
 
-public class InteractiveMode implements GameMode{
+public class InteractiveMode implements GameMode {
     private final GameEngine engine;
 
     public InteractiveMode(GameEngine engine) {

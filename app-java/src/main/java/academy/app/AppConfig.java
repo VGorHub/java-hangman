@@ -1,4 +1,4 @@
-package academy;
+package academy.app;
 
 import java.util.Arrays;
 import java.util.Objects;

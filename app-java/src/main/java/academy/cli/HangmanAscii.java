@@ -1,4 +1,4 @@
-package academy;
+package academy.cli;
 
 public final class HangmanAscii {
     private HangmanAscii() {}

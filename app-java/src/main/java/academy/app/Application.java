@@ -1,5 +1,14 @@
-package academy;
+package academy.app;
 
+import academy.cli.ConsoleChooser;
+import academy.models.GameCategory;
+import academy.models.GameDifficulty;
+import academy.engine.GameEngine;
+import academy.mode.GameMode;
+import academy.engine.InteractiveGameEngine;
+import academy.mode.InteractiveMode;
+import academy.mode.NotInteractiveMode;
+import academy.WordBank;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
