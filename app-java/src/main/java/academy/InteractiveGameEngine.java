@@ -12,10 +12,10 @@ public class InteractiveGameEngine implements GameEngine{
     private final int maxMisses;
 
     public InteractiveGameEngine(String secret, GameDifficulty difficulty, GameCategory category, int maxMisses) {
-        this.secret = (secret == null || secret.isBlank()) ? "окно" : secret;
-        this.difficulty = difficulty == null ? GameDifficulty.NORMAL : difficulty;
-        this.category = category == null ? GameCategory.GENERAL : category;
-        this.maxMisses = maxMisses > 0 ? maxMisses : this.difficulty.maxMisses();
+        this.secret = secret;
+        this.difficulty = difficulty;
+        this.category = category;
+        this.maxMisses = maxMisses;
     }
     @Override
     public GameCategory getCategory() { return category; }
@@ -30,7 +30,12 @@ public class InteractiveGameEngine implements GameEngine{
         if (hit) {
             guessed.add(c);
         }
-        else misses++;
+        else {
+            if (!guessed.contains(c)) {
+                misses++;
+                guessed.add(c);
+            }
+        }
         return hit;
     }
 

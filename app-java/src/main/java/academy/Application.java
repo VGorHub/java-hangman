@@ -38,6 +38,16 @@ public class Application implements Runnable {
         description = "Path to YAML config file")
     private File configPath;
 
+    @Option(
+        names = {"--category"},
+        description = "Категория игры: ${COMPLETION-CANDIDATES}")
+    private GameCategory category;
+
+    @Option(
+        names = {"--difficulty"},
+        description = "Сложность игры: ${COMPLETION-CANDIDATES}")
+    private GameDifficulty difficulty;
+
     public static void main(String[] args) {
         int exitCode = new CommandLine(new Application()).execute(args);
         System.exit(exitCode);
@@ -45,22 +55,30 @@ public class Application implements Runnable {
 
     @Override
     public void run() {
-        AppConfig config = loadConfig();
-        LOGGER.atInfo().addKeyValue("config", config).log("Config content");
+        try {
 
-        // ... logic
-        if (IS_TESTING_MODE.test(config.words())) {
-            LOGGER.atInfo().log("Non-interactive testing mode enabled");
-            GameMode mode = new NotInteractiveMode(config.words()[0], config.words()[1]);
-            mode.run();
-        } else {
-            LOGGER.atInfo().log("Interactive mode enabled");
-            GameDifficulty difficulty = GameDifficulty.NORMAL;
-            GameCategory category = GameCategory.GENERAL;
+            AppConfig config = loadConfig();
+            LOGGER.atInfo().addKeyValue("config", config).log("Config content");
 
-            GameEngine engine = new InteractiveGameEngine("secret", difficulty, category, 0);
-            GameMode mode = new InteractiveMode(engine);
-            mode.run();
+            // ... logic
+            if (IS_TESTING_MODE.test(config.words())) {
+                LOGGER.atInfo().log("Non-interactive testing mode enabled");
+                GameMode mode = new NotInteractiveMode(config.words()[0], config.words()[1]);
+                mode.run();
+            } else {
+                LOGGER.atInfo().log("Interactive mode enabled");
+
+                GameDifficulty pickedDifficulty = (difficulty != null) ? difficulty : WordBank.randomDifficulty();
+                GameCategory pickedCategory = (category != null) ? category : WordBank.randomCategory();
+                String secret = WordBank.randomWord(pickedCategory);
+
+                GameEngine engine = new InteractiveGameEngine(secret, pickedDifficulty, pickedCategory, pickedDifficulty.maxMisses());
+                GameMode mode = new InteractiveMode(engine);
+                mode.run();
+            }
+        }catch (Exception e){
+            System.out.println("Произошла непредвиденная ошибка, завершение программы!");
+            System.exit(0);
         }
     }
 
