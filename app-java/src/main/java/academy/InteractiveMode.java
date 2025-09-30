@@ -12,6 +12,7 @@ public class InteractiveMode implements GameMode{
     public void run() {
         try (Scanner sc = new Scanner(System.in)) {
             final int totalChances = engine.missesLeft();
+
             render(totalChances);
             System.out.printf("Категория: %s, Сложность: %s%n", engine.getCategory(), engine.getDifficulty());
             while (!engine.isWon() && !engine.isLost()) {

@@ -38,16 +38,6 @@ public class Application implements Runnable {
         description = "Path to YAML config file")
     private File configPath;
 
-    @Option(
-        names = {"--category"},
-        description = "Категория игры: ${COMPLETION-CANDIDATES}")
-    private GameCategory category;
-
-    @Option(
-        names = {"--difficulty"},
-        description = "Сложность игры: ${COMPLETION-CANDIDATES}")
-    private GameDifficulty difficulty;
-
     public static void main(String[] args) {
         int exitCode = new CommandLine(new Application()).execute(args);
         System.exit(exitCode);
@@ -68,11 +58,18 @@ public class Application implements Runnable {
             } else {
                 LOGGER.atInfo().log("Interactive mode enabled");
 
-                GameDifficulty pickedDifficulty = (difficulty != null) ? difficulty : WordBank.randomDifficulty();
-                GameCategory pickedCategory = (category != null) ? category : WordBank.randomCategory();
-                String secret = WordBank.randomWord(pickedCategory);
+                ConsoleChooser chooser = new ConsoleChooser();
+                GameCategory category = chooser.choose("Выберите категорию:", GameCategory.values());
+                GameDifficulty difficulty = chooser.choose("Выберите сложность:", GameDifficulty.values());
 
-                GameEngine engine = new InteractiveGameEngine(secret, pickedDifficulty, pickedCategory, pickedDifficulty.maxMisses());
+                String secret = WordBank.randomWord(category);
+
+                GameEngine engine = new InteractiveGameEngine(
+                    secret,
+                    difficulty,
+                    category,
+                    difficulty.maxMisses());
+
                 GameMode mode = new InteractiveMode(engine);
                 mode.run();
             }
