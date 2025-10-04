@@ -1,5 +1,7 @@
 package academy.mode;
 
+import java.util.HashSet;
+
 public class NotInteractiveMode implements GameMode {
     private final String word;
     private final String userInput;
@@ -20,11 +22,16 @@ public class NotInteractiveMode implements GameMode {
             return word + ";POS";
         }
         String in = userInput.toLowerCase();
+        HashSet<Character> chars = new HashSet<>(in.length());
+        for (int i = 0; i < in.length(); i++) {
+            chars.add(in.charAt(i));
+        }
+
         StringBuilder sb = new StringBuilder(word.length());
         for (int i = 0; i < word.length(); i++) {
             char w = word.charAt(i);
             char lower = Character.toLowerCase(w);
-            sb.append(in.indexOf(lower) >= 0 ? w : '*');
+            sb.append(chars.contains(lower) ? w : '*');
         }
         return sb + ";NEG";
     }
