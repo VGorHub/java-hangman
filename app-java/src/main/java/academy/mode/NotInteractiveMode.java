@@ -19,13 +19,14 @@ public class NotInteractiveMode implements GameMode {
     }
 
     private String compareWords(String word, String userInput) {
-        if (word.equals(userInput)) {
+        if (word.equalsIgnoreCase(userInput)) {
             return word + ";" + CompareResultType.POS.toString();
         }
         String in = userInput.toLowerCase();
         HashSet<Character> chars = new HashSet<>(in.length());
         for (int i = 0; i < in.length(); i++) {
-            chars.add(in.charAt(i));
+            char lower = Character.toLowerCase(in.charAt(i));
+            chars.add(lower);
         }
 
         StringBuilder sb = new StringBuilder(word.length());

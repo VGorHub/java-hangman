@@ -2,10 +2,11 @@ package academy.mode;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class NotInteractiveModeTest {
     private final PrintStream originalOut = System.out;
@@ -27,15 +28,18 @@ class NotInteractiveModeTest {
         return outContent.toString().trim();
     }
 
-    @Test
-    void whenWordsEqual_thenPOS() {
-        String out = runAndGetOutput("волокно", "барахло");
-        assertEquals("*оло**о;NEG", out);
-    }
-
-    @Test
-    void whenUserInputShorter_thenMissingCharsMasked() {
-        String out = runAndGetOutput("hello", "he");
-        assertEquals("he***;NEG", out);
+    @ParameterizedTest()
+    @CsvSource({
+        "волокно, барахло, *оло**о;NEG",
+        "hello, he, he***;NEG",
+        "окно, окно, окно;POS",
+        "сосна, сладкое, сос*а;NEG",
+        "кот, пёс, ***;NEG",
+        "JAVA, java, JAVA;POS",
+        "Java, jam, Ja*a;NEG"
+    })
+    void runAndCheckOutput(String word, String userInput, String expected) {
+        String out = runAndGetOutput(word, userInput);
+        assertEquals(expected, out);
     }
 }
