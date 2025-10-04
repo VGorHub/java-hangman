@@ -1,7 +1,8 @@
 package academy.cli;
 
 public final class HangmanAscii {
-    private HangmanAscii() {}
+    private HangmanAscii() {
+    }
 
     private static final String[] STAGES = {
         """

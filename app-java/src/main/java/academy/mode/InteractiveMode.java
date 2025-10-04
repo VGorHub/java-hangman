@@ -11,6 +11,7 @@ public class InteractiveMode implements GameMode {
     public InteractiveMode(GameEngine engine) {
         this.engine = engine;
     }
+
     @Override
     public void run() {
         try (Scanner sc = new Scanner(System.in)) {
@@ -38,6 +39,7 @@ public class InteractiveMode implements GameMode {
             }
         }
     }
+
     private void render(int totalChances) {
         clearScreen();
 

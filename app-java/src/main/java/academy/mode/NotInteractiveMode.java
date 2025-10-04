@@ -15,7 +15,7 @@ public class NotInteractiveMode implements GameMode {
         System.out.println(result);
     }
 
-    private String compareWords(String word, String userInput){
+    private String compareWords(String word, String userInput) {
         if (word.equals(userInput)) {
             return word + ";POS";
         }

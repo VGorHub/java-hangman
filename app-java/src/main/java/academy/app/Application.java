@@ -82,7 +82,7 @@ public class Application implements Runnable {
                 GameMode mode = new InteractiveMode(engine);
                 mode.run();
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             System.out.println("Произошла непредвиденная ошибка, завершение программы!");
             System.exit(0);
         }

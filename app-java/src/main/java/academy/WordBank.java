@@ -19,7 +19,8 @@ public class WordBank {
         entry(GameCategory.TECHNOLOGY, List.of("компьютер", "процессор", "алгоритм"))
     );
 
-    private WordBank() {}
+    private WordBank() {
+    }
 
     public static String randomWord(GameCategory category) {
         var list = WORDS.getOrDefault(category, List.of());

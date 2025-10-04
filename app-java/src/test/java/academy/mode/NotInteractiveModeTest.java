@@ -1,12 +1,12 @@
-package academy;
+package academy.mode;
 
-import academy.mode.NotInteractiveMode;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import static org.junit.jupiter.api.Assertions.*;
+
 class NotInteractiveModeTest {
     private final PrintStream originalOut = System.out;
     private ByteArrayOutputStream outContent;
@@ -26,6 +26,7 @@ class NotInteractiveModeTest {
         new NotInteractiveMode(word, userInput).run();
         return outContent.toString().trim();
     }
+
     @Test
     void whenWordsEqual_thenPOS() {
         String out = runAndGetOutput("волокно", "барахло");

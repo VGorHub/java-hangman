@@ -19,10 +19,16 @@ public class InteractiveGameEngine implements GameEngine {
         this.category = category;
         this.maxMisses = maxMisses;
     }
+
     @Override
-    public GameCategory getCategory() { return category; }
+    public GameCategory getCategory() {
+        return category;
+    }
+
     @Override
-    public GameDifficulty getDifficulty() { return difficulty; }
+    public GameDifficulty getDifficulty() {
+        return difficulty;
+    }
 
     @Override
     public boolean applyGuess(char ch) {
@@ -31,8 +37,7 @@ public class InteractiveGameEngine implements GameEngine {
         boolean hit = containsIgnoreCase(secret, c);
         if (hit) {
             guessed.add(c);
-        }
-        else {
+        } else {
             if (!guessed.contains(c)) {
                 misses++;
                 guessed.add(c);
