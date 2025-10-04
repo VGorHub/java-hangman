@@ -1,5 +1,6 @@
 package academy.mode;
 
+import academy.models.CompareResultType;
 import java.util.HashSet;
 
 public class NotInteractiveMode implements GameMode {
@@ -19,7 +20,7 @@ public class NotInteractiveMode implements GameMode {
 
     private String compareWords(String word, String userInput) {
         if (word.equals(userInput)) {
-            return word + ";POS";
+            return word + ";" + CompareResultType.POS.toString();
         }
         String in = userInput.toLowerCase();
         HashSet<Character> chars = new HashSet<>(in.length());
@@ -33,6 +34,6 @@ public class NotInteractiveMode implements GameMode {
             char lower = Character.toLowerCase(w);
             sb.append(chars.contains(lower) ? w : '*');
         }
-        return sb + ";NEG";
+        return sb + ";" + CompareResultType.NEG.toString();
     }
 }
