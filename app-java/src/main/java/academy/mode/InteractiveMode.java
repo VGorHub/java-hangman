@@ -1,6 +1,6 @@
 package academy.mode;
 
-import academy.WordBank;
+import academy.words.MapSetWordBank;
 import academy.engine.GameEngine;
 import academy.cli.HangmanAscii;
 
@@ -8,7 +8,6 @@ import java.util.Scanner;
 
 public class InteractiveMode implements GameMode {
     private final GameEngine engine;
-    private boolean hintUsed = false;
 
     public InteractiveMode(GameEngine engine) {
         this.engine = engine;
@@ -27,18 +26,13 @@ public class InteractiveMode implements GameMode {
                 String input = sc.nextLine();
 
                 if ("?".equals(input)) {
-                    if (hintUsed) {
-                        System.out.println("\nПодсказка уже использована.\n");
+                    if (engine.hint() == null) {
+                        System.out.println("\nПодсказка недоступна для этого слова.\n");
                     } else {
-                        String hint = WordBank.hintFor(engine.secret());
-                        if (hint == null) {
-                            System.out.println("\nПодсказка недоступна для этого слова.\n");
-                        } else {
-                            hintUsed = true;
-                            System.out.println("\nПодсказка: " + hint +"\n");
-                        }
+                        System.out.println("\nПодсказка: " + engine.hint() + "\n");
                     }
                 }
+
                 if (input.length() != 1 || !Character.isLetter(input.charAt(0))) {
                     System.out.println("Введите ОДНУ букву!");
                     continue;

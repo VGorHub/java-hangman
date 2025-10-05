@@ -40,7 +40,7 @@ class InteractiveModeTest {
 
     @Test
     void ignoresInvalidInput_thenAcceptsLetter_andWins() throws Exception {
-        GameEngine engine = new InteractiveGameEngine("о", null, null, 4);
+        GameEngine engine = new InteractiveGameEngine("о", "letter", null, null, 4);
 
         String output = runWithInput(engine, "ab\n1\nо\n");
 
@@ -52,7 +52,7 @@ class InteractiveModeTest {
 
     @Test
     void showsProgressAndWinsAfterCorrectGuesses() throws Exception {
-        GameEngine engine = new InteractiveGameEngine("окно", null, null, 4);
+        GameEngine engine = new InteractiveGameEngine("окно", "есть в каждом доме", null, null, 4);
 
         String output = runWithInput(engine, "о\nк\nн\n");
 
@@ -64,7 +64,7 @@ class InteractiveModeTest {
 
     @Test
     void losesAfterMaxMisses() throws Exception {
-        GameEngine engine = new InteractiveGameEngine("окно", null, null, 4);
+        GameEngine engine = new InteractiveGameEngine("окно","есть в каждом доме", null, null, 4);
 
         String output = runWithInput(engine, "a\nb\nc\nd\n");
 
@@ -73,5 +73,15 @@ class InteractiveModeTest {
         assertThat(output).contains("Мимо :(");
     }
 
+    @Test
+    void showsHintWhenRequested() throws Exception {
+        GameEngine engine = new InteractiveGameEngine("бабушка", "близкий родственник", null, null, 6
+        );
+
+        String output = runWithInput(engine, "?\nб\nа\nб\nу\nш\nк\nа\n");
+
+        assertThat(output).contains("Подсказка: близкий родственник");
+        assertThat(output).contains("Победа! Слово: бабушка");
+    }
 
 }

@@ -8,7 +8,9 @@ import academy.mode.GameMode;
 import academy.engine.InteractiveGameEngine;
 import academy.mode.InteractiveMode;
 import academy.mode.NotInteractiveMode;
-import academy.WordBank;
+import academy.words.MapSetWordBank;
+import academy.words.WordBank;
+import academy.words.YamlWordBank;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -47,6 +49,12 @@ public class Application implements Runnable {
         description = "Path to YAML config file")
     private File configPath;
 
+    @Option(
+        names = {"-w", "--word-bank"},
+        description = "Path to YAML word bank file"
+    )
+    private File wordBankPath;
+
     public static void main(String[] args) {
         int exitCode = new CommandLine(new Application()).execute(args);
         System.exit(exitCode);
@@ -67,20 +75,9 @@ public class Application implements Runnable {
             } else {
                 LOGGER.atInfo().log("Interactive mode enabled");
 
-                ConsoleChooser chooser = new ConsoleChooser();
-                GameCategory category = chooser.choose("Выберите категорию:", GameCategory.values());
-                GameDifficulty difficulty = chooser.choose("Выберите сложность:", GameDifficulty.values());
-
-                String secret = WordBank.randomWord(category);
-
-                GameEngine engine = new InteractiveGameEngine(
-                    secret,
-                    difficulty,
-                    category,
-                    difficulty.maxMisses());
-
-                GameMode mode = new InteractiveMode(engine);
-                mode.run();
+                WordBank wordBank = initWordBank();
+                GameEngine engine = initGameEngine(wordBank);
+                new InteractiveMode(engine).run();
             }
         } catch (Exception e) {
             System.out.println("Произошла непредвиденная ошибка, завершение программы!");
@@ -100,4 +97,33 @@ public class Application implements Runnable {
         }
     }
 
+    private WordBank initWordBank() {
+        if (wordBankPath != null) {
+            if (!wordBankPath.exists() || !wordBankPath.isFile()) {
+                LOGGER.error("Указанный YAML файл не найден или путь не является файлом: {}",
+                    wordBankPath.getAbsolutePath());
+                LOGGER.warn("Используем встроенный словарь по умолчанию.");
+                return new MapSetWordBank();
+            }
+            try {
+                return new YamlWordBank(wordBankPath);
+            } catch (Exception e) {
+                LOGGER.error("Ошибка при чтении YAML словаря: {}", e.getMessage());
+                LOGGER.warn("Используем встроенный словарь по умолчанию.");
+                return new MapSetWordBank();
+            }
+        }
+        return new MapSetWordBank();
+    }
+
+    private GameEngine initGameEngine(WordBank wordBank) {
+        ConsoleChooser chooser = new ConsoleChooser();
+        GameCategory category = chooser.choose("Выберите категорию:", GameCategory.values());
+        GameDifficulty difficulty = chooser.choose("Выберите сложность:", GameDifficulty.values());
+
+        String secret = wordBank.randomWord(category);
+        String hint = wordBank.hintFor(secret);
+
+        return new InteractiveGameEngine(secret, hint, difficulty, category, difficulty.maxMisses());
+    }
 }

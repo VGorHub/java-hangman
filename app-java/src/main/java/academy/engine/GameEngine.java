@@ -16,6 +16,8 @@ public interface GameEngine {
 
     String secret();
 
+    String hint();
+
     GameCategory getCategory();
 
     GameDifficulty getDifficulty();

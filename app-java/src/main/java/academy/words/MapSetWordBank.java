@@ -1,4 +1,4 @@
-package academy;
+package academy.words;
 
 import academy.app.Application;
 import academy.models.GameCategory;
@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import static java.util.Map.entry;
 
-public class WordBank {
+public class MapSetWordBank implements WordBank {
     private static final Logger LOGGER = LoggerFactory.getLogger(Application.class);
 
     private static final Map<GameCategory, List<String>> WORDS = Map.ofEntries(
@@ -26,10 +26,10 @@ public class WordBank {
         entry("процессор", "мозг компьютера")
     );
 
-    private WordBank() {
+    public MapSetWordBank() {
     }
 
-    public static String randomWord(GameCategory category) {
+    public String randomWord(GameCategory category) {
         var list = WORDS.getOrDefault(category, List.of());
         if (list.isEmpty()) {
             LOGGER.atInfo().log("Нет слов для категории: " + category);
@@ -39,19 +39,19 @@ public class WordBank {
         return list.get(i);
     }
 
-    public static GameCategory randomCategory() {
+    public GameCategory randomCategory() {
         var cats = WORDS.keySet().stream().toList();
         int i = ThreadLocalRandom.current().nextInt(cats.size());
         return cats.get(i);
     }
 
-    public static GameDifficulty randomDifficulty() {
+    public GameDifficulty randomDifficulty() {
         var diffs = GameDifficulty.values();
         int i = ThreadLocalRandom.current().nextInt(diffs.length);
         return diffs[i];
     }
 
-    public static String hintFor(String word) {
+    public String hintFor(String word) {
         if (word == null) return null;
         return HINTS.get(word.toLowerCase());
     }

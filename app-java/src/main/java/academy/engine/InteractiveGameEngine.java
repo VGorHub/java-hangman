@@ -7,14 +7,16 @@ import java.util.Set;
 
 public class InteractiveGameEngine implements GameEngine {
     private final String secret;
+    private final String hint;
     private final GameDifficulty difficulty;
     private final GameCategory category;
     private final Set<Character> guessed = new HashSet<>();
     private int misses = 0;
     private final int maxMisses;
 
-    public InteractiveGameEngine(String secret, GameDifficulty difficulty, GameCategory category, int maxMisses) {
+    public InteractiveGameEngine(String secret, String hint, GameDifficulty difficulty, GameCategory category, int maxMisses) {
         this.secret = secret;
+        this.hint = hint;
         this.difficulty = difficulty;
         this.category = category;
         this.maxMisses = maxMisses;
@@ -77,6 +79,11 @@ public class InteractiveGameEngine implements GameEngine {
     @Override
     public String secret() {
         return secret;
+    }
+
+    @Override
+    public String hint() {
+        return hint;
     }
 
     private static boolean containsIgnoreCase(String s, char ch) {
