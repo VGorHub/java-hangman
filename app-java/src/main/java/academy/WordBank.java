@@ -14,9 +14,16 @@ public class WordBank {
     private static final Logger LOGGER = LoggerFactory.getLogger(Application.class);
 
     private static final Map<GameCategory, List<String>> WORDS = Map.ofEntries(
-        entry(GameCategory.GENERAL, List.of("окно", "волокно", "толокно", "дом", "дерево")),
-        entry(GameCategory.ANIMALS, List.of("кот", "собака", "лисица", "енот")),
+        entry(GameCategory.GENERAL, List.of("окно", "волокно", "толокно", "дом", "дерево", "бабушка")),
+        entry(GameCategory.ANIMALS, List.of("кот", "собака", "лисица", "енот", "волк")),
         entry(GameCategory.TECHNOLOGY, List.of("компьютер", "процессор", "алгоритм"))
+    );
+
+    private static final Map<String, String> HINTS = Map.ofEntries(
+        entry("бабушка", "близкий родственник"),
+        entry("окно", "есть в каждом доме"),
+        entry("волк", "дикое животное"),
+        entry("процессор", "мозг компьютера")
     );
 
     private WordBank() {
@@ -42,5 +49,10 @@ public class WordBank {
         var diffs = GameDifficulty.values();
         int i = ThreadLocalRandom.current().nextInt(diffs.length);
         return diffs[i];
+    }
+
+    public static String hintFor(String word) {
+        if (word == null) return null;
+        return HINTS.get(word.toLowerCase());
     }
 }
