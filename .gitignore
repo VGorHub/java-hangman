@@ -1,6 +1,7 @@
 ### Project ##
 !**/src/main/**
 !**/src/test/**
+.DS_Store
 
 ### Maven ###
 !.mvn/wrapper/maven-wrapper.jar
